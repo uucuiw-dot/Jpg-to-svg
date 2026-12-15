@@ -1,65 +1,23 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111827">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="JPG to SVG">
-  <title>JPG to SVG Converter</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="apple-touch-icon" href="icon.svg">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <main class="app">
-    <header>
-      <div class="mark" aria-hidden="true">↗</div>
-      <div>
-        <p class="eyebrow">IMAGE VECTOR CONVERSION</p>
-        <h1>JPG to SVG</h1>
-        <p class="subtitle">Turn raster images into scalable vector artwork.</p>
-      </div>
-    </header>
+↗
+IMAGE VECTOR CONVERSION
 
-    <section class="panel">
-      <label class="section-label" for="files">Choose JPG images</label>
-      <label class="dropzone" for="files">
-        <span class="upload-icon">＋</span>
-        <strong>Tap to select images</strong>
-        <span>JPG or JPEG · Multiple files supported</span>
-      </label>
-      <input id="files" type="file" accept=".jpg,.jpeg,image/jpeg" multiple>
-      <p id="selection" class="muted">No images selected.</p>
-    </section>
+JPG to SVG
 
-    <section class="panel">
-      <label class="section-label" for="detail">Vector detail</label>
-      <select id="detail">
-        <option value="low">Low — smaller, simpler SVG</option>
-        <option value="medium" selected>Medium — balanced detail</option>
-        <option value="high">High — more detailed paths</option>
-      </select>
-      <p class="hint">Higher detail can create larger SVG files and take longer to process.</p>
-    </section>
+Turn raster images into scalable vector artwork.
 
-    <section class="panel">
-      <div class="section-label">Conversion</div>
-      <button id="convert" class="primary" disabled>Convert to SVG</button>
-      <div id="status" class="status" role="status" aria-live="polite">Select JPG images to begin.</div>
-      <ul id="results" class="results"></ul>
-      <button id="download" class="secondary" disabled>Download SVG files (.zip)</button>
-    </section>
+Choose JPG images ＋ Tap to select images JPG or JPEG · Multiple files supported 
+No images selected.
 
-    <footer>
-      <p>Images are processed in your browser. They are not uploaded to a server.</p>
-      <p class="small">For best results, use clear images with distinct shapes and colors.</p>
-    </footer>
-  </main>
+Artwork type  
+Choose line art for ink drawings, logos, engravings, and monochrome illustrations. Choose color for colored artwork.
 
-  <script src="https://cdn.jsdelivr.net/npm/imagetracerjs@1.2.6/imagetracer_v1.2.6.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+Vector detail  
+High detail may create larger SVG files. For noisy scans, start with Medium.
+
+Conversion
+Convert to SVG
+Select JPG images to begin.
+Download SVG files (.zip)
+Images are processed in your browser. They are not uploaded to a server.
+
+Line-art mode removes gray paper texture before tracing; very faint pencil details may be simplified.
