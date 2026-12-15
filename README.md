@@ -1,41 +1,19 @@
-# JPG to SVG Converter (PWA)
+JPG to SVG – Line Art Fix
 
-A browser-based JPG/JPEG-to-SVG converter designed for iPhone Safari and desktop browsers.
+Upload/replace ONLY these two files in your existing GitHub repository:
+- index.html
+- app.js
 
-## Features
-- Select multiple JPG/JPEG images.
-- Trace raster images into SVG paths with ImageTracerJS.
-- Low, Medium, and High detail presets.
-- Export one SVG per image, bundled into one ZIP download.
-- Installable PWA shell.
-- Images are processed locally in the browser; no image upload server is used.
+Steps on iPhone:
+1. Open your GitHub repository: uucuiw-dot/Jpg-to-svg
+2. Open index.html, tap the pencil/Edit button, replace all content with this index.html, then Commit changes.
+3. Repeat for app.js.
+4. Open the Pages website again and refresh. If the old version remains, close the tab and reopen it.
 
-## Run locally
-A secure context (HTTPS or localhost) is required for service-worker/PWA installation.
+For the sample ornamental black-and-white drawing:
+- Artwork type: Black & white line art / drawings
+- Vector detail: Medium first; use High only if small ornament details disappear.
 
-```bash
-python3 -m http.server 8000
-```
-Open `http://localhost:8000` on your development computer.
+The update adds grayscale conversion, automatic Otsu thresholding, a small 3x3 speckle cleanup, and two-color tracing for line art. Color artwork should use the Color illustration option.
 
-## Deploy
-Upload all project files to a static HTTPS host, such as GitHub Pages, Netlify, or Cloudflare Pages. Open the HTTPS URL in Safari on iPhone.
-
-## Install on iPhone
-1. Open the deployed HTTPS site in Safari.
-2. Tap the Share button.
-3. Choose **Add to Home Screen**.
-4. Tap **Add**.
-
-## Use
-1. Tap **Tap to select images** and choose JPG/JPEG files from Photos or Files.
-2. Choose Low, Medium, or High detail.
-3. Tap **Convert to SVG**.
-4. Tap **Download SVG files (.zip)**.
-5. Save the ZIP to the Files app and extract it to access the individual SVG files.
-
-## Notes
-- ImageTracerJS and JSZip are loaded from jsDelivr CDN, so the first load and conversion require an internet connection.
-- The service worker caches the app shell, but does not cache the CDN libraries. For fully offline conversion, download and self-host both library files and add them to the service-worker cache.
-- Browser downloads and ZIP extraction behavior can vary by iOS version.
-- This is a practical tracing tool, not a perfect photo-to-vector reconstruction system. Photographs may create complex SVGs.
+Note: thresholding may remove very faint pencil marks. It cannot perfectly reconstruct details absent from the JPG.
